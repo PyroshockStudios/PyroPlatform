@@ -31,6 +31,8 @@ namespace PyroshockStudios {
     inline namespace Platform {
         ILogStream* gGamepadSink = nullptr;
 
+        static eastl::array<bool, GLFW_JOYSTICK_16 + 1> gJoystickIsGamepad;
+
         eastl::list<PFN_GamepadConnected> gGamepadConnectionCallbacks;
 
         bool GlfwGamepadManager::Init() {
@@ -102,13 +104,20 @@ namespace PyroshockStudios {
         }
 
         void GlfwGamepadManager::JoystickStatusCallback(int jid, int event) {
-            if (!glfwJoystickIsGamepad(jid)) {
-                if (event == GLFW_CONNECTED) {
+            if (event == GLFW_CONNECTED) {
+                if (!glfwJoystickIsGamepad(jid)) {
                     // don't care about non-game pads
                     Logger::Debug(gGamepadSink, "GLFW: Joystick {} was ignored: joystick was not identified as a gamepad", jid);
+                    gJoystickIsGamepad[jid] = false;
+                    return;
+                } else {
+                    gJoystickIsGamepad[jid] = true;
                 }
-                return;
             }
+
+            if (!gJoystickIsGamepad[jid])
+                return;
+
             Logger::Debug(gGamepadSink, "GLFW: Joystick {} was {}", jid, event == GLFW_CONNECTED ? "connected" : "disconnected");
 
             GamepadIdentifier identifier = jid;
