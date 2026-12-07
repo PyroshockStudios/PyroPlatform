@@ -30,6 +30,7 @@ namespace PyroshockStudios {
         class UnixLibraryLoader : public ILibraryLoader, DeleteCopy, DeleteMove {
         public:
             PYRO_NODISCARD IDynamicLibrary* Load(Path libraryPath) override;
+            PYRO_NODISCARD IDynamicLibrary* LoadEx(Path libraryPath, int options) override;
             bool Unload(IDynamicLibrary*& library) override;
         };
     } // namespace Platform

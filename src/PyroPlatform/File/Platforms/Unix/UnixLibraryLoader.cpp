@@ -29,7 +29,10 @@
 namespace PyroshockStudios {
     inline namespace Platform {
         IDynamicLibrary* UnixLibraryLoader::Load(Path libraryPath) {
-            void* handle = dlopen(libraryPath.c_str(), RTLD_LAZY | RTLD_LOCAL);
+            return UnixLibraryLoader::LoadEx(libraryPath, RTLD_LAZY | RTLD_LOCAL);
+        }
+        IDynamicLibrary* UnixLibraryLoader::LoadEx(Path libraryPath, int options) {
+            void* handle = dlopen(libraryPath.c_str(), options);
             if (!handle) {
                 return nullptr;
             }

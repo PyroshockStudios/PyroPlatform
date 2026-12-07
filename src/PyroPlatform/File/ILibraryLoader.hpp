@@ -35,6 +35,7 @@ namespace PyroshockStudios {
 
             // Loads the shared library at the given path and returns a valid pointer if succeeded
             PYRO_NODISCARD virtual IDynamicLibrary* Load(Path libraryPath) = 0;
+            PYRO_NODISCARD virtual IDynamicLibrary* LoadEx(Path libraryPath, int options) { return Load(libraryPath); }
             // Unload the shared library, and destroys the resource. Returns true if no errors occurred
             virtual bool Unload(IDynamicLibrary*& library) = 0;
         };
